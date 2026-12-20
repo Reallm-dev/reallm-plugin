@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "reallm": {
+      "type": "http",
+      "url": "${REALLM_MCP_URL:-https://api.reallm.dev/v1/mcp}"
+    }
+  }
+}

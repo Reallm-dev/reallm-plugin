@@ -1,0 +1,24 @@
+{
+  "name": "reallm",
+  "version": "0.1.0",
+  "description": "Set up Reallm in an iOS or macOS app and build with it: Reallm's MCP server, plus skills for setup, the Swift SDK, debugging requests and the TestFlight release check.",
+  "author": {
+    "name": "Reallm",
+    "url": "https://reallm.dev"
+  },
+  "homepage": "https://docs.reallm.dev/agents/plugin/",
+  "repository": "https://github.com/Reallm-dev/reallm-plugin",
+  "keywords": [
+    "reallm",
+    "ios",
+    "swift",
+    "swiftui",
+    "llm",
+    "ai",
+    "app-attest",
+    "mcp",
+    "openai",
+    "anthropic"
+  ],
+  "mcpServers": "./.mcp.json"
+}
