@@ -1,6 +1,29 @@
-# Reallm for coding agents
+<p align="center">
+  <img src="assets/banner.png" alt="Reallm. Ship the AI, not the key." width="100%">
+</p>
 
-Set up [Reallm](https://reallm.dev) in an iOS or macOS app from your coding agent, and keep building with it. One plugin for Claude Code, Codex, Cursor, VS Code, Gemini CLI and OpenCode, and the skills alone for any other agent.
+<h1 align="center">Reallm for coding agents</h1>
+
+<p align="center">
+  Set up <a href="https://reallm.dev">Reallm</a> in an iOS or macOS app from your coding agent, and keep building with it.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude_Code-plugin-5b55dc?labelColor=16161c" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/Codex-plugin-5b55dc?labelColor=16161c" alt="Codex plugin">
+  <img src="https://img.shields.io/badge/Cursor-plugin-5b55dc?labelColor=16161c" alt="Cursor plugin">
+  <img src="https://img.shields.io/badge/Gemini_CLI-extension-5b55dc?labelColor=16161c" alt="Gemini CLI extension">
+  <img src="https://img.shields.io/badge/MCP-Streamable_HTTP-5b55dc?labelColor=16161c" alt="MCP over Streamable HTTP">
+</p>
+
+<p align="center">
+  <a href="https://docs.reallm.dev/agents/plugin/">Plugin docs</a> ·
+  <a href="https://docs.reallm.dev">Docs</a> ·
+  <a href="https://github.com/Reallm-dev/reallm-swift">Swift SDK</a> ·
+  <a href="https://console.reallm.dev">Console</a>
+</p>
+
+One plugin for Claude Code, Codex, Cursor, VS Code, Gemini CLI and OpenCode, and the skills alone for any other agent.
 
 It adds two things:
 
@@ -96,3 +119,7 @@ The setup prompts on [reallm.dev](https://reallm.dev) and in the [console](https
 
 - [docs.reallm.dev](https://docs.reallm.dev), and every page as Markdown from [llms.txt](https://docs.reallm.dev/llms.txt)
 - [The plugin's page](https://docs.reallm.dev/agents/plugin/)
+
+## Support
+
+Found a bug, or a skill that gets something wrong? Open an issue in this repository. For anything about your account, write to [contact@reallm.dev](mailto:contact@reallm.dev).

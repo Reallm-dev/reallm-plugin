@@ -18,6 +18,7 @@
       },
       "homepage": "https://docs.reallm.dev/agents/plugin/",
       "repository": "https://github.com/Reallm-dev/reallm-plugin",
+      "license": "MIT",
       "keywords": [
         "reallm",
         "ios",
