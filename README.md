@@ -80,17 +80,21 @@ Then, in Gemini, `/mcp auth reallm`.
 ### OpenCode
 
 ```bash
-npx skills add Reallm-dev/reallm-plugin -a opencode
+git clone --depth 1 https://github.com/Reallm-dev/reallm-plugin ~/reallm-plugin
+mkdir -p ~/.agents/skills && cp -R ~/reallm-plugin/skills/. ~/.agents/skills/
 opencode mcp add reallm --url https://api.reallm.dev/v1/mcp
 opencode mcp auth reallm
 ```
 
+OpenCode reads skills from `~/.agents/skills`.
+
 ### Any other agent
 
-Add the skills with [skills](https://github.com/vercel-labs/skills), which knows where each agent keeps them:
+Copy the four folders in `skills/` to where your agent keeps skills. Most agents read `~/.agents/skills`:
 
 ```bash
-npx skills add Reallm-dev/reallm-plugin
+git clone --depth 1 https://github.com/Reallm-dev/reallm-plugin ~/reallm-plugin
+mkdir -p ~/.agents/skills && cp -R ~/reallm-plugin/skills/. ~/.agents/skills/
 ```
 
 Then add an HTTP (Streamable HTTP) MCP server named `reallm` at `https://api.reallm.dev/v1/mcp`, with no headers, and sign in when the agent asks. Windsurf, Zed, Kiro, Amp, Cline and the others all take it.

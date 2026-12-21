@@ -1,6 +1,6 @@
 {
   "name": "reallm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Set up Reallm in an iOS or macOS app and build with it: Reallm's MCP server, plus skills for setup, the Swift SDK, debugging requests and the TestFlight release check.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

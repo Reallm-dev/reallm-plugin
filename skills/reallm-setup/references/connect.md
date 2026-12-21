@@ -20,11 +20,11 @@ Easier still, the Reallm plugin adds the server and these skills in one install:
 
 ## Without a browser: an agent token
 
-For CI, a headless machine, or an agent that can't do the sign-in, the developer makes an agent token in the console (Account > Agents, https://console.reallm.dev/account/agents). It starts with `rlm_agent_`, is shown once, and works only on the MCP server. They send it as `Authorization: Bearer <token>`:
+For CI, a headless machine, or an agent that can't do the sign-in, the developer makes an agent token in the console (Account > Agents, https://console.reallm.dev/account/agents). It starts with `rlm_agent_`, is shown once, and works only on the MCP server. They send it as `Authorization: Bearer <token>`, with the token in place of `YOUR_AGENT_TOKEN` below:
 
-- Claude Code: `claude mcp add --transport http reallm https://api.reallm.dev/v1/mcp --header "Authorization: Bearer $REALLM_AGENT_TOKEN"`
-- Codex: `codex mcp add reallm --url https://api.reallm.dev/v1/mcp --bearer-token-env-var REALLM_AGENT_TOKEN`
-- OpenCode: `opencode mcp add reallm --url https://api.reallm.dev/v1/mcp --header "Authorization=Bearer {env:REALLM_AGENT_TOKEN}"`
+- Claude Code: `claude mcp add --transport http reallm https://api.reallm.dev/v1/mcp --header "Authorization: Bearer YOUR_AGENT_TOKEN"`
+- Codex, in `~/.codex/config.toml`: `[mcp_servers.reallm]` with `url = "https://api.reallm.dev/v1/mcp"` and `http_headers = { Authorization = "Bearer YOUR_AGENT_TOKEN" }`
+- OpenCode: `opencode mcp add reallm --url https://api.reallm.dev/v1/mcp --header "Authorization=Bearer YOUR_AGENT_TOKEN"`
 - Others: a header `Authorization: Bearer <token>` on the server above. The Agents page shows the snippet for each agent with the token filled in.
 
 The token is the developer's to keep. Don't ask them to paste it into the chat, and never write it into the repository.
