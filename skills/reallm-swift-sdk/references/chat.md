@@ -74,7 +74,7 @@ To show the reply as it's written, use [`stream()`](streaming.md). For a typed v
 
 ```swift
 .user("What's in this photo?", images: [.data(jpegData)])
-.user("And this one?", images: [.url("https://example.com/cat.jpg")])
+.user("And this one?", images: [.url("https://example.com/photo")])
 ```
 
 On iOS, `.image(uiImage)` makes JPEG data from a `UIImage`. Images go in by address or as data: JPEG, PNG, GIF or WebP. A request body can be up to 20 MiB.

@@ -1,19 +1,7 @@
-<p align="center">
-  <img src="assets/banner.png" alt="Reallm. Ship the AI, not the key." width="100%">
-</p>
-
 <h1 align="center">Reallm for coding agents</h1>
 
 <p align="center">
   Set up <a href="https://reallm.dev">Reallm</a> in an iOS or macOS app from your coding agent, and keep building with it.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Claude_Code-plugin-5b55dc?labelColor=16161c" alt="Claude Code plugin">
-  <img src="https://img.shields.io/badge/Codex-plugin-5b55dc?labelColor=16161c" alt="Codex plugin">
-  <img src="https://img.shields.io/badge/Cursor-plugin-5b55dc?labelColor=16161c" alt="Cursor plugin">
-  <img src="https://img.shields.io/badge/Gemini_CLI-extension-5b55dc?labelColor=16161c" alt="Gemini CLI extension">
-  <img src="https://img.shields.io/badge/MCP-Streamable_HTTP-5b55dc?labelColor=16161c" alt="MCP over Streamable HTTP">
 </p>
 
 <p align="center">
