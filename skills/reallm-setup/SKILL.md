@@ -15,8 +15,8 @@ The job is done when the app sends a chat through the Reallm Swift package and R
 ## Facts that are easy to get wrong
 
 - **The app key isn't a secret.** It goes in the code and is safe to commit. Don't hide it or move it to a server.
-- **A provider key never goes in the app or the repository.** It lives on Reallm's server. Not in code, plists, xcconfig files, schemes, `.env` files or comments.
-- **The developer token is how the Simulator and Macs chat** (App Attest only runs on real devices). It's a secret: it goes in a scheme that isn't shared, as `REALLM_DEVELOPER_TOKEN`, never in code.
+- **A provider key never goes in the app or the repository.** It lives on Reallm's server. Not in code, plists, xcconfig files, schemes, environment files or comments.
+- **The developer token is how the Simulator and Macs chat** (App Attest only runs on real devices). It's a secret: it goes in a scheme that isn't shared, under the name that `create_developer_token`'s note gives, never in code.
 - **Use the Swift package, not raw HTTP.** It does App Attest, short-lived tokens, retries, tool loops and streaming.
 - **Keep conversations append-only.** `messages += reply.messages`, unchanged.
 - **`model`** is a model id as the provider names it (`openai/gpt-5-mini` on OpenRouter, `gpt-5-mini` on OpenAI) or `alias-<slug>` for an alias made in the console.
@@ -54,7 +54,7 @@ Do this yourself; don't ask.
 - **What the app calls today.** Search for direct provider calls and keys, so you know whether this is a new feature or a move to Reallm:
 
   ```bash
-  grep -rniE "api\.openai\.com|api\.anthropic\.com|openrouter\.ai|generativelanguage|import (OpenAI|Anthropic|SwiftOpenAI|OpenAIKit)|sk-[A-Za-z0-9_-]{16,}|sk-ant-|OPENAI_API_KEY|ANTHROPIC_API_KEY" --include=*.swift --include=*.plist --include=*.xcconfig --include=*.xcscheme --include=*.env --include=*.json . 2>/dev/null | grep -v "/\.build/\|/DerivedData/\|/Pods/"
+  grep -rniE "api\.openai\.com|api\.anthropic\.com|openrouter\.ai|generativelanguage|import (OpenAI|Anthropic|SwiftOpenAI|OpenAIKit)|sk-[A-Za-z0-9_-]{16,}|sk-ant-" --include=*.swift --include=*.plist --include=*.xcconfig --include=*.xcscheme --include=*.json . 2>/dev/null | grep -v "/\.build/\|/DerivedData/\|/Pods/"
   ```
 
   If it finds calls, read [references/replace-provider-calls.md](references/replace-provider-calls.md) before you change any code.
@@ -89,7 +89,7 @@ Call `get_integration_guide` with the project, the app and the model. It returns
 3. **Configure once at launch:** `Reallm.configure(appKey:)` in the `App`'s `init()` (or `application(_:didFinishLaunchingWithOptions:)`). When the guide's `base_url` is `https://api.reallm.dev`, leave `baseURL` out: that's the default. Pass it only for another server.
 4. **Chat** where the developer wants it, with `Chat(messages:model:)`. Use `.invoke()` for a whole reply and `.stream()` for a chat screen that shows the reply as it's written. A chat screen keeps the conversation as `[Message]` and appends `reply.messages` from the stream's `.done` event (the reallm-swift-sdk skill has the pattern); `stream().text` alone loses them. For the API in detail (streaming, tools, structured replies, Prompts, images, errors), use the reallm-swift-sdk skill.
 5. **Handle the errors a person can hit:** `ReallmError.appAttestUnavailable`, `.rejected`, `.replyFailed`, `.blocked`. Show the person something useful, not the raw error.
-6. **Remove every provider key** from code, plists, xcconfig files, schemes and `.env` files, and any code that only existed to hold one.
+6. **Remove every provider key** from code, plists, xcconfig files, schemes and environment files, and any code that only existed to hold one.
 
 Match the app's own style: its architecture, how it does async work, its naming. A Reallm call should look like the code around it.
 
@@ -97,7 +97,7 @@ Match the app's own style: its architecture, how it does async work, its naming.
 
 App Attest can't run in the Simulator or on a Mac, so those builds need a developer token.
 
-- **If the developer runs a scheme that isn't shared** (a user scheme under `xcuserdata/`, which git ignores): call `create_developer_token` for the app and put the token in that scheme's Run action as the environment variable `REALLM_DEVELOPER_TOKEN`. Don't repeat it in the conversation.
+- **If the developer runs a scheme that isn't shared** (a user scheme under `xcuserdata/`, which git ignores): call `create_developer_token` for the app and put the token in that scheme's Run action as an environment variable, under the name the tool's note gives. Don't repeat it in the conversation.
 - **If the only scheme is shared** (`xcshareddata/xcschemes/`, committed to git): don't write the token into it, and don't make one just to paste it into the chat. Ask the developer to make it themselves on the app's Developer tokens tab in the console (`<console_url>/apps`) and add it: Product > Scheme > Edit Scheme > Run > Arguments > Environment Variables, in a duplicate of the scheme with "Shared" unticked. That way the token never passes through the conversation.
 
 Then check `git status`: the token must not show up in anything that would be committed. Git ignores `xcuserdata/` only if a `.gitignore` says so: if the repository has none that does, add `xcuserdata/` to it.

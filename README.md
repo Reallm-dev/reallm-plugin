@@ -39,71 +39,24 @@ It adds two things:
 
 ## Install
 
-### Claude Code
+Add the plugin with your agent's own plugin manager, from the repository `Reallm-dev/reallm-plugin`. Each agent's docs show the steps:
 
-```bash
-claude plugin install reallm --marketplace Reallm-dev/reallm-plugin
-```
+| Agent | How | Its docs |
+| --- | --- | --- |
+| Claude Code | In Claude Code, run `/plugin install reallm --marketplace Reallm-dev/reallm-plugin`. | [Install plugins](https://code.claude.com/docs/en/plugins/install) |
+| Codex | Add `Reallm-dev/reallm-plugin` as a marketplace, then add `reallm` from it, in the CLI or under Plugins in the app. | [Plugins](https://learn.chatgpt.com/docs/plugins) |
+| Cursor | Install the plugin from this repository as a local plugin. | [Plugins](https://cursor.com/docs/plugins) |
+| VS Code (GitHub Copilot) | Install a plugin from source, with this repository's URL. | [Agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins) |
+| Gemini CLI | Install an extension from this repository's URL. | [Extensions](https://geminicli.com/docs/extensions/) |
+| OpenCode | Copy the folders in `skills/` to OpenCode's skills folder, then add the MCP server below as a remote server. | [Skills](https://opencode.ai/docs/skills/), [MCP servers](https://opencode.ai/docs/mcp-servers/) |
 
-Then, in Claude Code, run `/mcp`, pick **reallm** and sign in.
-
-### Codex
-
-```bash
-codex plugin marketplace add Reallm-dev/reallm-plugin
-codex plugin add reallm@reallm
-```
-
-Then `codex mcp login reallm` and sign in. In the Codex app, the plugin also appears under Plugins once the marketplace is added.
-
-### Cursor
-
-```bash
-git clone https://github.com/Reallm-dev/reallm-plugin \
-  ~/.cursor/plugins/local/reallm
-```
-
-Reload Cursor. Open Settings > MCP, and click **Connect** next to reallm to sign in.
-
-### VS Code (GitHub Copilot)
-
-Open `vscode://chat-plugin/install?source=Reallm-dev%2Freallm-plugin&plugin=reallm`, or run **Chat: Install Plugin from Source** and enter `https://github.com/Reallm-dev/reallm-plugin`. Start the reallm server when VS Code asks, and sign in.
-
-### Gemini CLI
-
-```bash
-gemini extensions install https://github.com/Reallm-dev/reallm-plugin
-```
-
-Then, in Gemini, `/mcp auth reallm`.
-
-### OpenCode
-
-```bash
-git clone --depth 1 https://github.com/Reallm-dev/reallm-plugin ~/reallm-plugin
-mkdir -p ~/.agents/skills && cp -R ~/reallm-plugin/skills/. ~/.agents/skills/
-opencode mcp add reallm --url https://api.reallm.dev/v1/mcp
-opencode mcp auth reallm
-```
-
-OpenCode reads skills from `~/.agents/skills`.
-
-### Any other agent
-
-Copy the four folders in `skills/` to where your agent keeps skills. Most agents read `~/.agents/skills`:
-
-```bash
-git clone --depth 1 https://github.com/Reallm-dev/reallm-plugin ~/reallm-plugin
-mkdir -p ~/.agents/skills && cp -R ~/reallm-plugin/skills/. ~/.agents/skills/
-```
-
-Then add an HTTP (Streamable HTTP) MCP server named `reallm` at `https://api.reallm.dev/v1/mcp`, with no headers, and sign in when the agent asks. Windsurf, Zed, Kiro, Amp, Cline and the others all take it.
+Any other agent: copy the four folders in `skills/` to where it keeps skills (most read `~/.agents/skills`), then add an HTTP (Streamable HTTP) MCP server named `reallm` at `https://api.reallm.dev/v1/mcp`, with no headers. Windsurf, Zed, Kiro, Amp, Cline and the others all take it.
 
 ## Signing in
 
-The first time the agent connects, your browser opens the Reallm console and asks you to approve the agent. That's it: no key to copy. You can see and disconnect connected agents under Account > Agents in the console.
+The first time the agent connects, it asks you to sign in (in Claude Code, run `/mcp` and pick **reallm**). Your browser opens the Reallm console and asks you to approve the agent. That's it: no key to copy. You can see and disconnect connected agents under Account > Agents in the console.
 
-For CI or a machine without a browser, make an **agent token** on the same page instead (it starts with `rlm_agent_`, works only on the MCP server, and lasts 90 days), and send it as `Authorization: Bearer <token>`. The Agents page shows the exact setup for each agent with the token filled in.
+For CI or a machine without a browser, make an **agent token** on the same page instead. It works only on the MCP server and lasts 90 days, and the Agents page shows the exact setup for each agent with it filled in.
 
 What the agent can't do from here: change your plan or billing, delete or revoke anything, or read a provider key back. Those stay in the console.
 

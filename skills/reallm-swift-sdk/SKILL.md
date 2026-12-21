@@ -88,7 +88,7 @@ Keep the person's message out of `messages` until a reply succeeds, so a failed 
 - **`ChatInterrupted`** after a tool ran carries `messages`: append them rather than running the tools again.
 - **Tools on an object** need it to be `Sendable`, an actor or `@MainActor`; what an actor's tool returns must be `Sendable`.
 - **No `baseURL`** for Reallm's own server: it defaults to `https://api.reallm.dev`.
-- **In the Simulator**, `appAttestUnavailable` means no developer token is set (`REALLM_DEVELOPER_TOKEN` in the scheme), not a bug in the code.
+- **In the Simulator**, `appAttestUnavailable` means no developer token is set in the scheme (see `create_developer_token`), not a bug in the code.
 - **Concurrency:** `invoke()` and `stream()` are `async`. Call them from a `Task` tied to the view or view model's lifetime, and cancel it when the screen goes away. Update UI state on the main actor.
 
 ## Up to date

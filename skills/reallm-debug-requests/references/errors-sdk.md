@@ -9,7 +9,7 @@ The SDK throws `ReallmError` for what it knows about, `URLError` for network fai
 | Case | What happened | What to do |
 | --- | --- | --- |
 | `notConfigured` | A `Chat` before `Reallm.configure` | Call `configure` at launch |
-| `appAttestUnavailable` | App Attest can't run here (the Simulator, a Mac) and there's no developer token | Set `REALLM_DEVELOPER_TOKEN` in the Xcode scheme |
+| `appAttestUnavailable` | App Attest can't run here (the Simulator, a Mac) and there's no developer token | Set a developer token (named as `create_developer_token`'s note says) in the Xcode scheme |
 | `rejected(status:code:message:)` | Reallm or the provider refused the request. `code` is the reason, such as `no_provider_configured` or `invalid_developer_token` | See [HTTP errors](errors-http.md) for every code |
 | `replyFailed(code:message:)` | A reply failed after it started. `stream_interrupted` when the stream broke or ended early | Treat what arrived as unfinished. Try again |
 | `invalidResponse` | A reply the SDK couldn't read | Try again |

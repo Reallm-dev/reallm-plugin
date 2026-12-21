@@ -28,7 +28,7 @@ No request logged at all means the chat never got as far as chat: it failed whil
 
 | What you see | Likely cause | Fix |
 | --- | --- | --- |
-| `appAttestUnavailable` in the Simulator or on a Mac | No developer token | `create_developer_token`, then `REALLM_DEVELOPER_TOKEN` in a scheme that isn't shared |
+| `appAttestUnavailable` in the Simulator or on a Mac | No developer token | `create_developer_token`, then set it in a scheme that isn't shared, as its note says |
 | `invalid_developer_token` | Expired (14 days by default), revoked, or for another app | Make a new one |
 | `unattested_not_allowed` | The app's developer tokens are switched off | The console's app page, Developer tokens tab |
 | `invalid_attestation` on a device | The app's App Attest environment doesn't match the build (Xcode builds attest in `development`, TestFlight and App Store in `production`), or the team id or bundle id is wrong | `set_app_attest_environment`, or fix the app record to the exact `PRODUCT_BUNDLE_IDENTIFIER` and `DEVELOPMENT_TEAM` |

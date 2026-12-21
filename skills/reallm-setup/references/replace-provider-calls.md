@@ -36,6 +36,6 @@ Keep each call on the model it used, under the id the project's provider uses fo
 ## Afterwards
 
 - Remove the provider SDK's package dependency if nothing else uses it.
-- Remove the key from every place it was: code, `Info.plist`, `.xcconfig`, `.xcscheme` environment variables, `.env`, `Secrets.swift`-style files and CI settings in the repo. Search again with the command from the skill to be sure.
+- Remove the key from every place it was: code, `Info.plist`, `.xcconfig`, `.xcscheme` environment variables, environment files, `Secrets.swift`-style files and CI settings in the repo. Search again with the command from the skill to be sure.
 - Remove settings screens that only asked the person for their own API key, if the developer agrees.
 - A key that shipped in a released build, or was ever committed, is exposed: deleting the file leaves it in git history and in every copy of the app. Suggest a new one for Reallm (pasted on the console's Providers page) and revoking the old one once this release is out.
