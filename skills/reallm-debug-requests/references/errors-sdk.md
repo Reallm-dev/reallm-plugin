@@ -18,6 +18,8 @@ The SDK throws `ReallmError` for what it knows about, `URLError` for network fai
 | `blocked` | A safeguard, a provider's content filter, or Apple's guardrails stopped the request or the reply. It never says which | Tell the person you can't help with that. Nothing from the turn joins the conversation |
 | `tooLong(maxCharacters:input:)` | A message, or a Prompt's input (`input` names it), is longer than a safeguard allows. Nothing was sent | Shorten it. `maxCharacters` is the limit |
 | `tooManySimultaneousRequests(limit:retryAfter:)` | Your account already has as many requests in progress as its plan allows | Try again after `retryAfter` seconds. A `limit` of 0 means chat is off for the account |
+| `allowanceUsedUp(allowance:resetsAt:)` | The person used up one of the project's allowances (`allowance` is its slug). No provider ran | Tell them when it resets (`resetsAt`, a `Date?`: nil for an allowance in total), and offer the upgrade if a plan gives more |
+| `signInRequired(allowance:)` | An allowance counts signed-in people only, and nobody is signed in | Ask them to sign in; then set `Reallm.userID`, or let Firebase Auth's user be picked up |
 | `monthlyRequestsUsedUp(limit:resetsAt:)` | Your account used its plan's requests for the month, on Free or Indie | They start again at `resetsAt`, or at once on a bigger plan |
 | `appleModelUnavailable(_:)` | Apple's model can't run right now | Check `availability`, or use `.or("alias-…")` |
 | `unsupportedByAppleModel(_:)` | The chat asks Apple's model for something it can't do | Read the message: it says what |

@@ -15,12 +15,16 @@ One plugin for Claude Code, Codex, Cursor, VS Code, Gemini CLI and OpenCode, and
 
 It adds two things:
 
-- **Reallm's MCP server** (`https://api.reallm.dev/v1/mcp`), so the agent can read and set up your Reallm account: projects, providers, apps, app keys, developer tokens, aliases and request logs. You sign in once in your browser.
-- **Four skills**, which the agent uses when the work calls for them:
+- **Reallm's MCP server** (`https://api.reallm.dev/v1/mcp`), so the agent can do what you'd do in the console: projects and their settings, apps, app keys, developer tokens, providers, models, aliases, Prompts, snippets, safeguards, allowances, usage and request logs. You sign in once in your browser.
+- **Eight skills**, which the agent uses when the work calls for them:
 
 | Skill | What it does |
 | --- | --- |
-| `reallm-setup` | Sets Reallm up in the app end to end: project, provider, app, app key, Swift package, `Reallm.configure`, a first `Chat`, and a check that the request arrived. Also moves existing OpenAI or Anthropic calls, and their keys, out of the app. |
+| `reallm-setup` | Sets Reallm up in the app end to end: project, provider, app, app key, Swift package, `Reallm.configure`, a first `Chat`, and a check that the request arrived. |
+| `reallm-migrate-ai-features` | Moves an app's existing AI features over, from OpenAI, Anthropic or Gemini calls, Swift SDKs, Firebase AI or the app's own backend: it finds them all, agrees a plan with you, moves them one at a time and takes the keys out. |
+| `reallm-write-prompts` | Writes server-side Prompts, tests them on a small set of real cases, publishes and rolls back. |
+| `reallm-choose-models` | Compares models on your feature's real input, sets up aliases with fallbacks, and Intelligent Routing. |
+| `reallm-limit-usage` | Free tiers and daily limits with allowances, tied to your sign-in and StoreKit plans, with a "3 left today" counter in SwiftUI. |
 | `reallm-swift-sdk` | Writes code with the Swift SDK: streaming, conversations, tools, typed replies, Prompts, Apple's models, errors. |
 | `reallm-debug-requests` | Finds out why a request failed, from the error and the request logs. |
 | `reallm-release-check` | Gets the app ready for TestFlight: App Attest's production environment, and a reply from a real iPhone. |
@@ -38,7 +42,7 @@ Add the plugin with your agent's own plugin manager, from the repository `Reallm
 | Gemini CLI | Install an extension from this repository's URL. | [Extensions](https://geminicli.com/docs/extensions/) |
 | OpenCode | Copy the folders in `skills/` to OpenCode's skills folder, then add the MCP server below as a remote server. | [Skills](https://opencode.ai/docs/skills/), [MCP servers](https://opencode.ai/docs/mcp-servers/) |
 
-Any other agent: copy the four folders in `skills/` to where it keeps skills (most read `~/.agents/skills`), then add an HTTP (Streamable HTTP) MCP server named `reallm` at `https://api.reallm.dev/v1/mcp`, with no headers. Windsurf, Zed, Kiro, Amp, Cline and the others all take it.
+Any other agent: copy the folders in `skills/` to where it keeps skills (most read `~/.agents/skills`), then add an HTTP (Streamable HTTP) MCP server named `reallm` at `https://api.reallm.dev/v1/mcp`, with no headers. Windsurf, Zed, Kiro, Amp, Cline and the others all take it.
 
 ## Signing in
 
@@ -46,14 +50,16 @@ The first time the agent connects, it asks you to sign in (in Claude Code, run `
 
 For CI or a machine without a browser, make an **agent token** on the same page instead. It works only on the MCP server and lasts 90 days, and the Agents page shows the exact setup for each agent with it filled in.
 
-What the agent can't do from here: change your plan or billing, delete or revoke anything, or read a provider key back. Those stay in the console.
+What the agent can't do from here: change your plan or billing, make agent tokens or approve agents, or read a provider key back. Those stay in the console. It deletes or revokes only after you say yes, and it never asks you for a provider key in the chat: it sends you to the console's Providers page to paste it.
 
 ## Use it
 
 In your app's folder, ask your agent:
 
 - "Set up Reallm in this app."
-- "Move this app's OpenAI calls to Reallm."
+- "Move this app's AI features to Reallm."
+- "Write a Reallm Prompt for the daily reading, and test it."
+- "Give free users 3 messages a day and Pro users unlimited."
 - "Add a streaming chat screen with Reallm."
 - "Why did my last Reallm request fail?"
 - "Get this app ready for TestFlight."

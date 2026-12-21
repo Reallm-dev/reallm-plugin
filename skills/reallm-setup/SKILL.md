@@ -34,14 +34,14 @@ If you remember something about Reallm that disagrees with this skill or with do
 
 Call `whoami`. If it answers, you're connected: go on.
 
-If there's no `whoami` tool, or it says to sign in, Reallm's MCP server isn't connected in this agent yet. Read [references/connect.md](references/connect.md) for the exact step in this agent, give the developer that one step, and while they do it, do the parts that don't need Reallm: step 3 (look at the app) and the code inspection in step 7. Don't stop the whole job to wait.
+If there's no `whoami` tool, or it says to sign in, Reallm's MCP server isn't connected in this agent yet. Read [references/connect.md](references/connect.md) for the exact step in this agent, give the developer that one step the way [references/developer-handoffs.md](references/developer-handoffs.md) words it, and while they do it, do the parts that don't need Reallm: step 3 (look at the app) and the code inspection in step 7. Don't stop the whole job to wait.
 
 If the developer can't use MCP at all, follow [references/without-mcp.md](references/without-mcp.md) instead of steps 2 to 6.
 
 ## 2. Find or make the project
 
 1. If you were given a project id, call `get_setup_status` with it.
-2. Otherwise call `list_projects`. Use the project the developer named. If there's exactly one, use it and say which. If there are several and nothing points to one, ask which. If there are none, call `create_project` with the app's name.
+2. Otherwise call `list_projects`. Use the project the developer named. If there's exactly one, use it and say which. If there are several and nothing points to one, ask which. If there are none, call `save_project` with the app's name.
 
 `get_setup_status` tells you what's done (`provider`, `app`, `app_key`, `first_request`), what to do next (`next`) and anything that `attention` flags. Call it again after each step below, and once the app exists, always pass its `app_id`: the app key and the first request are checked for that app, not another one in the project.
 
@@ -57,34 +57,35 @@ Do this yourself; don't ask.
   grep -rniE "api\.openai\.com|api\.anthropic\.com|openrouter\.ai|generativelanguage|import (OpenAI|Anthropic|SwiftOpenAI|OpenAIKit)|sk-[A-Za-z0-9_-]{16,}|sk-ant-" --include=*.swift --include=*.plist --include=*.xcconfig --include=*.xcscheme --include=*.json . 2>/dev/null | grep -v "/\.build/\|/DerivedData/\|/Pods/"
   ```
 
-  If it finds calls, read [references/replace-provider-calls.md](references/replace-provider-calls.md) before you change any code.
+  If it finds calls, this is a migration: switch to the reallm-migrate-ai-features skill, which finds every feature, agrees a plan with the developer and moves them one by one. For a single simple call, [references/replace-provider-calls.md](references/replace-provider-calls.md) is enough.
 
 ## 4. The provider
 
 If `get_setup_status` says there's no provider, the project needs one before anything can answer.
 
 1. The project needs one provider to start: Anthropic, OpenAI, OpenRouter, Groq, Together AI, Fireworks AI, or Custom (any server with OpenAI's Chat Completions API). If the code shows which one the app calls today, say so, but leave the choice to them: any of these works.
-2. The provider key is the one secret in this setup, so keep it out of the conversation, even though `get_setup_status`'s `next` says to ask for it. Send the developer to the project's Providers page, where they paste it once: `<console_url>/providers`, with `console_url` from `get_setup_status` (it already ends in the project's path). Then call `get_setup_status` again.
-3. Don't ask for the key in the chat, and don't offer that as an option. If the developer pastes it in anyway, call `add_provider` with it rather than make them do it twice, never repeat it, write it to a file or put it in a command line, and say once that it's now in this conversation's history, so they may want a new key for Reallm.
+2. The provider key is the one secret in this setup, so keep it out of the conversation. Hand the step over as [references/developer-handoffs.md](references/developer-handoffs.md) says ("Paste a provider key"): the link is `<console_url>/providers?create`, with `console_url` from `get_setup_status` (it already ends in the project's path). Keep working on steps 3, 5 and 7 meanwhile, then call `get_setup_status` again.
+3. Don't ask for the key in the chat, and don't offer that as an option. If the developer pastes it in anyway, call `save_provider` with it rather than make them do it twice, never repeat it, write it to a file or put it in a command line, and say once that it's now in this conversation's history, so they may want a new key for Reallm.
 
 If the app already ships a provider key, that key has been in every copy of the app. Say so once, plainly, and suggest they make a new key at the provider for Reallm and revoke the old one after this release. Don't move the old key into Reallm for them.
 
 ## 5. The app and its app key
 
-1. If the app isn't in the project (`list_apps`, matched by bundle id), call `create_app` with its bundle id, team id and `app_attest_environment: "development"`. Builds run from Xcode attest in Apple's development environment. TestFlight and App Store builds need `production`, which is the release check's job (the reallm-release-check skill).
+1. If the app isn't in the project (`list_apps`, matched by bundle id), call `save_app` with `project_id`, its bundle id, team id and `app_attest_environment: "development"`. Builds run from Xcode attest in Apple's development environment. TestFlight and App Store builds need `production`, which is the release check's job (the reallm-release-check skill).
 2. If the app has no app key, call `create_app_key`. Otherwise use the one `list_apps` shows.
 
 ## 6. The model
 
-- **Replacing existing calls:** map each call's current model to the id the project's provider uses (`search_models` with part of the name). OpenRouter ids carry the vendor (`anthropic/claude-sonnet-4.5`), the others don't. If the provider doesn't serve that model, pick the closest one it does, say which and why in one line, and go on; ask only if nothing comes close.
+- **Replacing existing calls:** keep each call on the model it uses today, under the id the project's provider uses (`search_models` with part of the name). OpenRouter ids carry the vendor (`anthropic/claude-sonnet-4.5`), the others don't. The model lists can miss older models a provider still serves: if it isn't listed, try it (`try_alias` with that model) before anything else. Only if the provider really doesn't serve it, propose the closest one it does, in one line, and ask before switching: a different model changes what the app's users get.
 - **A new feature:** call `search_models` and pick a sensible current model for the job (a small fast one for short replies, a stronger one for long reasoning). Say which you picked and why in one line, and that they can change it.
-- If the project has aliases (`list_aliases`), and one fits, prefer `alias-<slug>`: the developer can then change the model in the console without a new release.
+- If the project has aliases (`list_aliases`), and one fits, prefer `alias-<slug>`: the developer can then change the model in the console without a new release. If none does, suggest making one (`save_alias`) for anything that will ship; the reallm-choose-models skill covers picking and comparing.
+- **A system prompt** worth tuning after release belongs in a Reallm Prompt (the reallm-write-prompts skill). Offer it once; a one-line system message can stay in code.
 
 ## 7. Wire it into the code
 
 Call `get_integration_guide` with the project, the app and the model. It returns the steps and Swift code with the real app key and base URL. Then:
 
-1. **Add the Swift package** and link the `Reallm` product to the app target, as the guide says. If its package URL is empty, the package isn't published yet: ask the developer where their copy lives (a Git URL or a local path) and add it from there. Its `Package.swift` names the Swift tools version it needs on its first line; if the developer's Xcode is older, Xcode refuses the package, so say which Xcode they need. Xcode asks to trust the package's macros the first time; on the command line, pass `-skipMacroValidation` to `xcodebuild`.
+1. **Add the Swift package** (`https://github.com/Reallm-dev/reallm-swift`, or the URL the guide gives) and link the `Reallm` product to the app target. Without Xcode on this machine, add the package reference to `project.pbxproj` only if you're sure of its format; otherwise make it the developer's step, together with the rest they'll do in Xcode. Its `Package.swift` names the Swift tools version it needs on its first line; if the developer's Xcode is older, Xcode refuses the package, so say which Xcode they need. Xcode asks to trust the package's macros the first time; on the command line, pass `-skipMacroValidation` to `xcodebuild`.
 2. **App Attest needs no extra code or capability.** The package does it. If the target already has the App Attest capability (`com.apple.developer.devicecheck.appattest-environment` in its entitlements), its value has to match the Reallm app's environment for Xcode builds: `development`. Don't add `production` there.
 3. **Configure once at launch:** `Reallm.configure(appKey:)` in the `App`'s `init()` (or `application(_:didFinishLaunchingWithOptions:)`). When the guide's `base_url` is `https://api.reallm.dev`, leave `baseURL` out: that's the default. Pass it only for another server.
 4. **Chat** where the developer wants it, with `Chat(messages:model:)`. Use `.invoke()` for a whole reply and `.stream()` for a chat screen that shows the reply as it's written. A chat screen keeps the conversation as `[Message]` and appends `reply.messages` from the stream's `.done` event (the reallm-swift-sdk skill has the pattern); `stream().text` alone loses them. For the API in detail (streaming, tools, structured replies, Prompts, images, errors), use the reallm-swift-sdk skill.
@@ -98,7 +99,7 @@ Match the app's own style: its architecture, how it does async work, its naming.
 App Attest can't run in the Simulator or on a Mac, so those builds need a developer token.
 
 - **If the developer runs a scheme that isn't shared** (a user scheme under `xcuserdata/`, which git ignores): call `create_developer_token` for the app and put the token in that scheme's Run action as an environment variable, under the name the tool's note gives. Don't repeat it in the conversation.
-- **If the only scheme is shared** (`xcshareddata/xcschemes/`, committed to git): don't write the token into it, and don't make one just to paste it into the chat. Ask the developer to make it themselves on the app's Developer tokens tab in the console (`<console_url>/apps`) and add it: Product > Scheme > Edit Scheme > Run > Arguments > Environment Variables, in a duplicate of the scheme with "Shared" unticked. That way the token never passes through the conversation.
+- **If the only scheme is shared** (`xcshareddata/xcschemes/`, committed to git): don't write the token into it, and don't make one just to paste it into the chat. Hand it over as developer-handoffs.md says ("The Simulator's developer token, in a shared scheme"), so the token never passes through the conversation.
 
 Then check `git status`: the token must not show up in anything that would be committed. Git ignores `xcuserdata/` only if a `.gitignore` says so: if the repository has none that does, add `xcuserdata/` to it.
 
@@ -118,6 +119,7 @@ Keep it short and specific:
 - **What you set up**: the project, the provider, the app (bundle id, environment), the model or alias the app calls.
 - **What you changed**: the files, and the provider keys you removed.
 - **What's left for them**, if anything: signing in, the provider key, the developer token in their scheme, running the app.
+- **What they can add next**, only if it fits what the app does, one line each: a Prompt for a system prompt they'll tune (reallm-write-prompts), an allowance if the feature needs a free tier or a limit (reallm-limit-usage).
 - **Before TestFlight**: one line pointing to the release check: switch the app to `production` and confirm a reply from a real iPhone (the reallm-release-check skill does it).
 
-Then stop. Don't offer a list of extra features.
+Then stop. Don't offer a longer list than that.
