@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/console/aliases.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Aliases
 
 A name your code calls. Which models answer it, in what order and how hard they think lives in the console. (https://docs.reallm.dev/console/aliases/)

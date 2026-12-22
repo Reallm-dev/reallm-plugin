@@ -1,5 +1,3 @@
-<!-- Copied from agent-plugin/shared/replace-provider-calls.md by agent-plugin/scripts/sync.mjs. Edit that file, not this one. -->
-
 # Replacing direct provider calls with Reallm
 
 Read this when the app already calls OpenAI, Anthropic, OpenRouter or another provider itself, through an SDK, `URLSession`, or its own backend.

@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/sdk/chat.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Chat
 
 Configure the SDK once, then send a Chat and read the reply. Every option a Chat takes. (https://docs.reallm.dev/sdk/chat/)

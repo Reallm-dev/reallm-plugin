@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/sdk/tools.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Tools
 
 Turn a Swift function into a tool with @Tool. The SDK runs the loop. (https://docs.reallm.dev/sdk/tools/)

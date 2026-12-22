@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/console/prompts.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Prompts
 
 System prompts kept on the server, versioned, filled with your app's input, and never sent to the device. (https://docs.reallm.dev/console/prompts/)

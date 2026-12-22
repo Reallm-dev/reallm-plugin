@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/sdk/errors.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Errors
 
 Every ReallmError case, what causes it, and what to do. (https://docs.reallm.dev/sdk/errors/)

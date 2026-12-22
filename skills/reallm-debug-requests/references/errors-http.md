@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/api/errors.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Errors
 
 Every error code Reallm returns, its status, and what to do about it. (https://docs.reallm.dev/api/errors/)

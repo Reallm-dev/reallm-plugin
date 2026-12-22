@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/sdk/conversations.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Conversations
 
 Keep a conversation going, save it, and start one from a Prompt kept on the server. (https://docs.reallm.dev/sdk/conversations/)

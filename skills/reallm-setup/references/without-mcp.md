@@ -11,4 +11,4 @@ Use this when the developer can't connect Reallm's MCP server in this agent. The
 2. **You** do steps 3, 6 (pick the model with them), 7 and 8 of the skill as written, with the app key they gave you. Without the guide, the Swift package's address is in the Quickstart of Reallm's docs. For the Simulator, they create a developer token on the app's Developer tokens tab and add it to their own scheme. Don't ask them to paste it to you.
 3. **Check it worked:** after they run the app and send one message, it shows on the project's Logs page with its model, provider, tokens and cost. If it's not there, use the reallm-debug-requests skill: its error table works without MCP, from the error the app gets.
 
-The SDK's own pages are at https://docs.reallm.dev (every page also as Markdown: https://docs.reallm.dev/llms.txt lists them).
+The reallm-swift-sdk skill covers the SDK itself. For the developer, the same pages are on docs.reallm.dev.

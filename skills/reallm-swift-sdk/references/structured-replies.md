@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/sdk/structured-replies.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Structured replies
 
 Get a typed Swift value back instead of text, with @Structured. (https://docs.reallm.dev/sdk/structured-replies/)

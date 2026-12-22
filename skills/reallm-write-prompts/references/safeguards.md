@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/console/safeguards.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Safeguards
 
 Checks on every chat request or on chosen Prompts. Limits, blocked phrases and prompt leaks, enforced or on Log only. (https://docs.reallm.dev/console/safeguards/)

@@ -1,5 +1,3 @@
-<!-- Copied from agent-plugin/shared/developer-handoffs.md by agent-plugin/scripts/sync.mjs. Edit that file, not this one. -->
-
 # Steps only the developer can do
 
 Reallm's MCP tools do almost everything in the console. A few steps stay with the developer: they involve a secret, money, a sign-in, or their Apple account. This page says when each one comes up, the words to use, what they'll see, and how you check it's done.

@@ -86,7 +86,7 @@ If the replies can't be judged (a test provider that echoes, every try failing),
 
 - **No prompt leaks** (`prompt_leak`): stops a reply repeating the Prompt's own text. Attach it to every Prompt (`save_prompt` with `safeguards`).
 - **Fair use** (`limits`): message, input and conversation length. Attach it when people type into the feature.
-- **Injection phrases** (`blocked_phrases`, on Log only): logs "ignore previous instructions" and the like. Leave it on Log only until the developer has seen what it catches.
+- **Injection phrases** (`blocked_phrases`, on Log only): logs messages that try to override the Prompt's own instructions. Leave it on Log only until the developer has seen what it catches.
 
 ## 7. Publish
 

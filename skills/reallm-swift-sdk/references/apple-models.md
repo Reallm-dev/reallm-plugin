@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/sdk/apple-models.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Apple's models
 
 Run Apple's on-device model and Private Cloud Compute through the same Chat, free, with a fallback to your own model. (https://docs.reallm.dev/sdk/apple-models/)

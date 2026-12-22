@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/sdk/streaming.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Streaming
 
 Show a reply as it's written, with stream events or LiveReply in SwiftUI. (https://docs.reallm.dev/sdk/streaming/)

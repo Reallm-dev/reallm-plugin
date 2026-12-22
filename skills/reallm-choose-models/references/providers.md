@@ -1,5 +1,3 @@
-<!-- Copied from docs-site/src/content/docs/console/providers.md by agent-plugin/scripts/sync.mjs. Edit that page, not this file. -->
-
 # Providers
 
 Add your provider keys, put them in order, and how retries and fallback decide who answers. (https://docs.reallm.dev/console/providers/)
