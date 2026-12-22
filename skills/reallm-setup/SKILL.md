@@ -34,7 +34,7 @@ If you remember something about Reallm that disagrees with this skill or with do
 
 Call `whoami`. If it answers, you're connected: go on.
 
-If there's no `whoami` tool, or it says to sign in, Reallm's MCP server isn't connected in this agent yet. Read [references/connect.md](references/connect.md) for the exact step in this agent, give the developer that one step the way [references/developer-handoffs.md](references/developer-handoffs.md) words it, and while they do it, do the parts that don't need Reallm: step 3 (look at the app) and the code inspection in step 7. Don't stop the whole job to wait.
+If there's no `whoami` tool, or it says to sign in, Reallm's MCP server isn't connected in this agent yet. Read [references/connect.md](references/connect.md) for the developer's step, give the developer that one step the way [references/developer-handoffs.md](references/developer-handoffs.md) words it, and while they do it, do the parts that don't need Reallm: step 3 (look at the app) and the code inspection in step 7. Don't stop the whole job to wait.
 
 If the developer can't use MCP at all, follow [references/without-mcp.md](references/without-mcp.md) instead of steps 2 to 6.
 
@@ -85,7 +85,7 @@ If the app already ships a provider key, that key has been in every copy of the 
 
 Call `get_integration_guide` with the project, the app and the model. It returns the steps and Swift code with the real app key and base URL. Then:
 
-1. **Add the Swift package** (`https://github.com/Reallm-dev/reallm-swift`, or the URL the guide gives) and link the `Reallm` product to the app target. Without Xcode on this machine, add the package reference to `project.pbxproj` only if you're sure of its format; otherwise make it the developer's step, together with the rest they'll do in Xcode. Its `Package.swift` names the Swift tools version it needs on its first line; if the developer's Xcode is older, Xcode refuses the package, so say which Xcode they need. Xcode asks to trust the package's macros the first time; on the command line, pass `-skipMacroValidation` to `xcodebuild`.
+1. **Add the Swift package** at the guide's `swift_package_url` and link the `Reallm` product to the app target. Without Xcode on this machine, add the package reference to `project.pbxproj` only if you're sure of its format; otherwise make it the developer's step, together with the rest they'll do in Xcode. Its `Package.swift` names the Swift tools version it needs on its first line; if the developer's Xcode is older, Xcode refuses the package, so say which Xcode they need. Xcode asks the developer to trust the package's macros the first time; that's their click in Xcode.
 2. **App Attest needs no extra code or capability.** The package does it. If the target already has the App Attest capability (`com.apple.developer.devicecheck.appattest-environment` in its entitlements), its value has to match the Reallm app's environment for Xcode builds: `development`. Don't add `production` there.
 3. **Configure once at launch:** `Reallm.configure(appKey:)` in the `App`'s `init()` (or `application(_:didFinishLaunchingWithOptions:)`). When the guide's `base_url` is `https://api.reallm.dev`, leave `baseURL` out: that's the default. Pass it only for another server.
 4. **Chat** where the developer wants it, with `Chat(messages:model:)`. Use `.invoke()` for a whole reply and `.stream()` for a chat screen that shows the reply as it's written. A chat screen keeps the conversation as `[Message]` and appends `reply.messages` from the stream's `.done` event (the reallm-swift-sdk skill has the pattern); `stream().text` alone loses them. For the API in detail (streaming, tools, structured replies, Prompts, images, errors), use the reallm-swift-sdk skill.
@@ -105,7 +105,7 @@ Then check `git status`: the token must not show up in anything that would be co
 
 ## 9. Check it works
 
-1. Build. On a Mac with Xcode: `xcodebuild -scheme <scheme> -destination 'platform=iOS Simulator,name=<a simulator from xcrun simctl list>' -skipMacroValidation build`. Fix what fails. Where there's no Xcode (Linux, a cloud agent), say so once and ask the developer to build and run in step 2.
+1. Build. On a Mac with Xcode: `xcodebuild -scheme <scheme> -destination 'platform=iOS Simulator,name=<a simulator from xcrun simctl list>' build`. Fix what fails. If it fails only because the package's macros aren't trusted yet, ask the developer to open the project in Xcode once and trust them. Where there's no Xcode (Linux, a cloud agent), say so once and ask the developer to build and run in step 2.
 2. Run the app and send one message through the code you added. If you can run it yourself (Simulator, `xcrun simctl launch`), do. Otherwise ask the developer to run it and send one message, and say exactly where in the app.
 3. Call `get_setup_status` with the app's `app_id`. `first_request: true` means Reallm logged a reply for this app: done.
 4. If it's still false, use the reallm-debug-requests skill: `list_requests` says what happened to the chat, or shows that it never arrived.

@@ -1,6 +1,6 @@
 # Reallm
 
-This extension connects Reallm's MCP server and adds eight skills. Use them by name:
+This extension adds eight skills. Reallm's MCP server, named `reallm`, is added separately; the plugin's page in Reallm's docs (docs.reallm.dev, under Agents) has the step for Gemini CLI. Use them by name:
 
 - `reallm-setup`: set Reallm up in an iOS or macOS app end to end.
 - `reallm-migrate-ai-features`: move an app's existing AI features (OpenAI, Anthropic, Gemini, Firebase AI, its own backend) to Reallm.
@@ -11,4 +11,4 @@ This extension connects Reallm's MCP server and adds eight skills. Use them by n
 - `reallm-debug-requests`: find out why a Reallm request failed, from the error and the request logs.
 - `reallm-release-check`: get an app that uses Reallm ready for TestFlight and the App Store.
 
-If the `reallm` MCP server asks to sign in, run `/mcp auth reallm` and approve in the browser.
+If Reallm's tools are missing or ask to sign in, follow `reallm-setup`'s connect reference: the step is the developer's.

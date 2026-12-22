@@ -39,7 +39,7 @@ Add the plugin with your agent's own plugin manager, from the repository `Reallm
 | Codex | Add `Reallm-dev/reallm-plugin` as a marketplace, then add `reallm` from it, in the CLI or under Plugins in the app. | [Plugins](https://learn.chatgpt.com/docs/plugins) |
 | Cursor | Install the plugin from this repository as a local plugin. | [Plugins](https://cursor.com/docs/plugins) |
 | VS Code (GitHub Copilot) | Install a plugin from source, with this repository's URL. | [Agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins) |
-| Gemini CLI | Install an extension from this repository's URL. | [Extensions](https://geminicli.com/docs/extensions/) |
+| Gemini CLI | Install an extension from this repository's URL, then add the MCP server below as a remote server. | [Extensions](https://geminicli.com/docs/extensions/), [MCP servers](https://geminicli.com/docs/tools/mcp-server/) |
 | OpenCode | Copy the folders in `skills/` to OpenCode's skills folder, then add the MCP server below as a remote server. | [Skills](https://opencode.ai/docs/skills/), [MCP servers](https://opencode.ai/docs/mcp-servers/) |
 
 Any other agent: copy the folders in `skills/` to where it keeps skills (most read `~/.agents/skills`), then add an HTTP (Streamable HTTP) MCP server named `reallm` at `https://api.reallm.dev/v1/mcp`, with no headers. Windsurf, Zed, Kiro, Amp, Cline and the others all take it.

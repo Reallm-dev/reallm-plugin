@@ -18,7 +18,7 @@ Reallm's MCP tools do almost everything in the console. A few steps stay with th
 
 **When:** `whoami` doesn't exist or says to sign in. Before anything that needs the tools; do the code reading meanwhile.
 
-**Say** (after adding the server yourself where a command does it, see the setup skill's connect reference):
+**Say** (when the plugin is installed; for Gemini CLI or skills alone, use the setup skill's connect reference instead):
 
 > Reallm isn't connected to me yet. Run `/mcp` (or your agent's equivalent), pick **reallm**, and sign in. Your browser opens Reallm's console: sign in, then press **Allow access**. Say continue when it shows connected. Meanwhile I'll look through the app.
 
