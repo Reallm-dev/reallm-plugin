@@ -15,7 +15,7 @@ import ReallmApple
 let reply = try await Chat(messages: messages, model: Reallm.Apple.onDevice.or("alias-smart")).invoke()
 ```
 
-`or(_:)` picks Apple's model when it can run right now, and your model otherwise. The model ids are `@apple/on-device` and `@apple/private-cloud`.
+`or(_:)` picks Apple's model when it can run right now, and your model otherwise.
 
 ## When it can't run
 
