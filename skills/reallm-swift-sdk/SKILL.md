@@ -41,7 +41,7 @@ show(reply.output)
 | A typed value (a list, a classification, a form) | `@Structured` type + `invoke(as:)` | [structured-replies.md](references/structured-replies.md) |
 | A system prompt kept on the server, versioned | `.prompt("slug", input: …)` first, no `model` | [conversations.md](references/conversations.md) |
 | Free, on-device or Private Cloud Compute | `ReallmApple`: `Reallm.Apple.onDevice.or("alias-…")` | [apple-models.md](references/apple-models.md) |
-| Images in | `.user("…", images: [.data(jpeg)])`, `.url(…)`, `.image(uiImage)` | [chat.md](references/chat.md) |
+| Images in | `.user("…", images: [.data(imageData)])`, `.url(…)`, `.image(uiImage)` | [chat.md](references/chat.md) |
 | What can go wrong, and what to show | `ReallmError` cases | [errors.md](references/errors.md) |
 
 Read the reference for the pattern before writing it: the details (which types tool parameters can take, what `LiveReply` exposes, what Apple's models refuse) are there, and they're exact.

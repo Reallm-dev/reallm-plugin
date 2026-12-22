@@ -7,7 +7,7 @@
 | Chat Completions, Messages, Responses, Gemini `generateContent` | `Chat(messages:model:).invoke()` |
 | Streaming of any kind | `chat.stream()`; `LiveReply` in SwiftUI on iOS 17+ |
 | `system` / `user` / `assistant` | `.system`, `.user`, `.assistant` |
-| Images in a message | `.user("…", images: [.data(jpeg)])`, `.url(…)`, `.image(uiImage)` |
+| Images in a message | `.user("…", images: [.data(imageData)])`, `.url(…)`, `.image(uiImage)` |
 | `temperature`, `max_tokens`, reasoning effort, a thinking budget | `temperature:`, `maxTokens:`, `effort:` (one scale for every provider) |
 | Function calling, with the app's own loop | `@Tool` functions passed as `$name`; the SDK runs the loop |
 | JSON mode, a JSON schema, structured outputs | a `@Structured` type, `invoke(as:)` |

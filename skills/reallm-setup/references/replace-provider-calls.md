@@ -15,7 +15,7 @@ List every call site first: the file, what it does (one reply, a streamed chat, 
 | Chat Completions / Messages / Responses request, whole reply | `try await Chat(messages:model:).invoke()`, then `reply.output` |
 | Streaming (SSE parsing, `AsyncThrowingStream` of deltas) | `for try await event in chat.stream()`: show `.text` pieces as they come, and on `.done(let reply)` append `reply.messages` to the conversation. `LiveReply` does both in SwiftUI on iOS 17+. Use `stream().text` only for a one-off answer: it drops `reply.messages`, so a conversation would lose the model's earlier reasoning |
 | `system` / `user` / `assistant` messages | `.system(_:)`, `.user(_:)`, `.assistant(_:)` |
-| Images in a user message | `.user("…", images: [.data(jpegData)])`, `.url(…)`, or `.image(uiImage)` on iOS |
+| Images in a user message | `.user("…", images: [.data(imageData)])`, `.url(…)`, or `.image(uiImage)` on iOS |
 | `temperature`, `max_tokens`, `reasoning_effort` / thinking budget | `temperature:`, `maxTokens:`, `effort:` (`.off` … `.max`, one scale for every provider) |
 | Function calling with a hand-written loop | `@Tool` functions passed as `$name`. Delete the loop: the SDK runs the tools and asks again until the model answers |
 | JSON mode / structured outputs + `JSONDecoder` | A `@Structured` type and `chat.invoke(as: MyType.self)` |
