@@ -11,7 +11,7 @@
       "name": "reallm",
       "source": "./",
       "description": "Set up Reallm in an iOS or macOS app and build with it: Reallm's MCP server, plus skills for setup, moving existing AI features over, writing Prompts, choosing models, usage limits, the Swift SDK, debugging requests and the TestFlight release check.",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "author": {
         "name": "Reallm",
         "url": "https://reallm.dev"

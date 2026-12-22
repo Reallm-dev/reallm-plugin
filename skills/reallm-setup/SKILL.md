@@ -50,14 +50,10 @@ If the developer can't use MCP at all, follow [references/without-mcp.md](refere
 Do this yourself; don't ask.
 
 - **The Xcode project.** Find the `.xcodeproj` (or `.xcworkspace`, or a `Package.swift` app) and the app target.
-- **Bundle id and team id.** Read `PRODUCT_BUNDLE_IDENTIFIER` and `DEVELOPMENT_TEAM` for the app target's build configurations in `project.pbxproj`, or in the `.xcconfig` files it points to. On a Mac, `xcodebuild -showBuildSettings -target <target>` resolves them. Never guess either: App Attest ties every device to that exact pair, and a wrong one fails every request. If the team id isn't set anywhere, ask the developer for it (it's 10 characters, in the Apple Developer account's Membership page).
-- **What the app calls today.** Search for direct provider calls and keys, so you know whether this is a new feature or a move to Reallm:
+- **Bundle id and team id.** Read `PRODUCT_BUNDLE_IDENTIFIER` and `DEVELOPMENT_TEAM` for the app target's build configurations in `project.pbxproj`, or in the `.xcconfig` files it points to. On a Mac, the target's resolved build settings from Xcode's command-line tool show them. Never guess either: App Attest ties every device to that exact pair, and a wrong one fails every request. If the team id isn't set anywhere, ask the developer for it (it's 10 characters, in the Apple Developer account's Membership page).
+- **What the app calls today.** Search the Swift files, property lists, build configuration files, schemes and JSON files for direct provider calls and keys, so you know whether this is a new feature or a move to Reallm: the API hosts of OpenAI, Anthropic, OpenRouter and Google's Gemini, imports of `OpenAI`, `Anthropic`, `SwiftOpenAI` or `OpenAIKit`, and long strings that start with `sk-`. Skip build output and third-party code.
 
-  ```bash
-  grep -rniE "api\.openai\.com|api\.anthropic\.com|openrouter\.ai|generativelanguage|import (OpenAI|Anthropic|SwiftOpenAI|OpenAIKit)|sk-[A-Za-z0-9_-]{16,}|sk-ant-" --include=*.swift --include=*.plist --include=*.xcconfig --include=*.xcscheme --include=*.json . 2>/dev/null | grep -v "/\.build/\|/DerivedData/\|/Pods/"
-  ```
-
-  If it finds calls, this is a migration: switch to the reallm-migrate-ai-features skill, which finds every feature, agrees a plan with the developer and moves them one by one. For a single simple call, [references/replace-provider-calls.md](references/replace-provider-calls.md) is enough.
+  If you find calls, this is a migration: switch to the reallm-migrate-ai-features skill, which finds every feature, agrees a plan with the developer and moves them one by one. For a single simple call, [references/replace-provider-calls.md](references/replace-provider-calls.md) is enough.
 
 ## 4. The provider
 
@@ -101,12 +97,12 @@ App Attest can't run in the Simulator or on a Mac, so those builds need a develo
 - **If the developer runs a scheme that isn't shared** (a user scheme under `xcuserdata/`, which git ignores): call `create_developer_token` for the app and put the token in that scheme's Run action as an environment variable, under the name the tool's note gives. Don't repeat it in the conversation.
 - **If the only scheme is shared** (`xcshareddata/xcschemes/`, committed to git): don't write the token into it, and don't make one just to paste it into the chat. Hand it over as developer-handoffs.md says ("The Simulator's developer token, in a shared scheme"), so the token never passes through the conversation.
 
-Then check `git status`: the token must not show up in anything that would be committed. Git ignores `xcuserdata/` only if a `.gitignore` says so: if the repository has none that does, add `xcuserdata/` to it.
+Then look at the repository's uncommitted changes: the token must not show up in anything that would be committed. Git ignores `xcuserdata/` only if a `.gitignore` says so: if the repository has none that does, add `xcuserdata/` to it.
 
 ## 9. Check it works
 
-1. Build. On a Mac with Xcode: `xcodebuild -scheme <scheme> -destination 'platform=iOS Simulator,name=<a simulator from xcrun simctl list>' build`. Fix what fails. If it fails only because the package's macros aren't trusted yet, ask the developer to open the project in Xcode once and trust them. Where there's no Xcode (Linux, a cloud agent), say so once and ask the developer to build and run in step 2.
-2. Run the app and send one message through the code you added. If you can run it yourself (Simulator, `xcrun simctl launch`), do. Otherwise ask the developer to run it and send one message, and say exactly where in the app.
+1. Build. On a Mac with Xcode, build the app's scheme from the command line for an iPhone Simulator this Mac has. Fix what fails. If it fails only because the package's macros aren't trusted yet, ask the developer to open the project in Xcode once and trust them. Where there's no Xcode (Linux, a cloud agent), say so once and ask the developer to build and run in step 2.
+2. Run the app and send one message through the code you added. If you can run it yourself in the Simulator, do. Otherwise ask the developer to run it and send one message, and say exactly where in the app.
 3. Call `get_setup_status` with the app's `app_id`. `first_request: true` means Reallm logged a reply for this app: done.
 4. If it's still false, use the reallm-debug-requests skill: `list_requests` says what happened to the chat, or shows that it never arrived.
 

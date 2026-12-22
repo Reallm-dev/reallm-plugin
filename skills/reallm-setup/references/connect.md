@@ -6,9 +6,9 @@ Connecting is the developer's step, in their agent's own settings. Don't change 
 
 ## What to tell the developer
 
-- **The plugin is installed:** open the agent's list of MCP servers (in Claude Code, the `/mcp` command), pick **reallm** and sign in. Most agents only load a server's tools after a restart or a reconnect.
+- **The agent has the plugin:** open the agent's list of MCP servers (in Claude Code, the `/mcp` command), pick **reallm** and sign in. Most agents only load a server's tools after a restart or a reconnect.
 - **Gemini CLI:** the extension brings the skills but not the server. The developer adds the server by hand, as the plugin's page in Reallm's docs says, then signs in.
-- **Only the skills are installed, or the agent has no plugins:** install the Reallm plugin, or add Reallm's MCP server by hand. The plugin's page in Reallm's docs (docs.reallm.dev, under Agents) has the steps for each agent.
+- **The agent has only the skills, or takes no plugins:** add the Reallm plugin, or Reallm's MCP server by hand. The plugin's page in Reallm's docs (docs.reallm.dev, under Agents) has the steps for each agent.
 
 The sign-in opens a Reallm console page in their browser, where they approve the agent. Nothing to copy.
 

@@ -1,15 +1,8 @@
-<h1 align="center">Reallm for coding agents</h1>
+# Reallm for coding agents
 
-<p align="center">
-  Set up <a href="https://reallm.dev">Reallm</a> in an iOS or macOS app from your coding agent, and keep building with it.
-</p>
+Set up [Reallm](https://reallm.dev) in an iOS or macOS app from your coding agent, and keep building with it.
 
-<p align="center">
-  <a href="https://docs.reallm.dev/agents/plugin/">Plugin docs</a> ·
-  <a href="https://docs.reallm.dev">Docs</a> ·
-  <a href="https://github.com/Reallm-dev/reallm-swift">Swift SDK</a> ·
-  <a href="https://console.reallm.dev">Console</a>
-</p>
+[Plugin docs](https://docs.reallm.dev/agents/plugin/) · [Docs](https://docs.reallm.dev) · [Swift SDK](https://github.com/Reallm-dev/reallm-swift) · [Console](https://console.reallm.dev)
 
 One plugin for Claude Code, Codex, Cursor, VS Code, Gemini CLI and OpenCode, and the skills alone for any other agent.
 
@@ -29,24 +22,13 @@ It adds two things:
 | `reallm-debug-requests` | Finds out why a request failed, from the error and the request logs. |
 | `reallm-release-check` | Gets the app ready for TestFlight: App Attest's production environment, and a reply from a real iPhone. |
 
-## Install
+## Add it to your agent
 
-Add the plugin with your agent's own plugin manager, from the repository `Reallm-dev/reallm-plugin`. Each agent's docs show the steps:
-
-| Agent | How | Its docs |
-| --- | --- | --- |
-| Claude Code | In Claude Code, run `/plugin install reallm --marketplace Reallm-dev/reallm-plugin`. | [Install plugins](https://code.claude.com/docs/en/plugins/install) |
-| Codex | Add `Reallm-dev/reallm-plugin` as a marketplace, then add `reallm` from it, in the CLI or under Plugins in the app. | [Plugins](https://learn.chatgpt.com/docs/plugins) |
-| Cursor | Install the plugin from this repository as a local plugin. | [Plugins](https://cursor.com/docs/plugins) |
-| VS Code (GitHub Copilot) | Install a plugin from source, with this repository's URL. | [Agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins) |
-| Gemini CLI | Install an extension from this repository's URL, then add the MCP server below as a remote server. | [Extensions](https://geminicli.com/docs/extensions/), [MCP servers](https://geminicli.com/docs/tools/mcp-server/) |
-| OpenCode | Copy the folders in `skills/` to OpenCode's skills folder, then add the MCP server below as a remote server. | [Skills](https://opencode.ai/docs/skills/), [MCP servers](https://opencode.ai/docs/mcp-servers/) |
-
-Any other agent: copy the folders in `skills/` to where it keeps skills (most read `~/.agents/skills`), then add an HTTP (Streamable HTTP) MCP server named `reallm` at `https://api.reallm.dev/v1/mcp`, with no headers. Windsurf, Zed, Kiro, Amp, Cline and the others all take it.
+[The plugin's page in the docs](https://docs.reallm.dev/agents/plugin/) has the steps for Claude Code, Codex, Cursor, VS Code, Gemini CLI, OpenCode and any other agent that takes skills and a remote MCP server.
 
 ## Signing in
 
-The first time the agent connects, it asks you to sign in (in Claude Code, run `/mcp` and pick **reallm**). Your browser opens the Reallm console and asks you to approve the agent. That's it: no key to copy. You can see and disconnect connected agents under Account > Agents in the console.
+The first time the agent connects, it asks you to sign in. Your browser opens the Reallm console and asks you to approve the agent. That's it: no key to copy. You can see and disconnect connected agents under Account > Agents in the console.
 
 For CI or a machine without a browser, make an **agent token** on the same page instead. It works only on the MCP server and lasts 90 days, and the Agents page shows the exact setup for each agent with it filled in.
 
@@ -73,4 +55,4 @@ The setup prompts on [reallm.dev](https://reallm.dev) and in the [console](https
 
 ## Support
 
-Found a bug, or a skill that gets something wrong? Open an issue in this repository. For anything about your account, write to [contact@reallm.dev](mailto:contact@reallm.dev).
+Found a bug, or a skill that gets something wrong? Open an issue in [Reallm-dev/reallm-plugin](https://github.com/Reallm-dev/reallm-plugin/issues). For anything about your account, write to [contact@reallm.dev](mailto:contact@reallm.dev).

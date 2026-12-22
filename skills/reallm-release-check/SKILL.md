@@ -8,7 +8,7 @@ metadata:
 
 # Release check for an app that uses Reallm
 
-Builds run from Xcode attest in Apple's **development** App Attest environment. TestFlight and App Store builds always attest in **production**. Reallm checks one environment per app, so an app record still on `development` refuses every TestFlight install with `invalid_attestation`, and a Simulator reply proves nothing about it (the Simulator uses a developer token and skips App Attest).
+Builds run from Xcode attest in Apple's **development** App Attest environment. TestFlight and App Store builds always attest in **production**. Reallm checks one environment per app, so an app record still on `development` refuses every TestFlight build with `invalid_attestation`, and a Simulator reply proves nothing about it (the Simulator uses a developer token and skips App Attest).
 
 ## 1. Find where things stand
 
@@ -27,7 +27,7 @@ Say what each choice means in one line each, recommend one, and let them pick. T
 
 ## 3. Prove it on a real device
 
-1. The developer uploads the build, installs it from TestFlight on a physical iPhone (a fresh install), and sends one message. This step is theirs; hand it over as [references/developer-handoffs.md](references/developer-handoffs.md) words it, with the screen to open.
+1. The developer uploads the build, deletes any Xcode build of the app from a physical iPhone, gets the new one from TestFlight, and sends one message. This step is theirs; hand it over as [references/developer-handoffs.md](references/developer-handoffs.md) words it, with the screen to open.
 2. `list_requests` with the app's `app_id`, `source: "device"` and `outcome: "ok"`. The newest row has to be newer than the switch. `get_setup_status` won't tell you anything new here: `first_request` was already true from the Simulator.
 3. A `developer_token` row doesn't count. If there's no new `device` row, use the reallm-debug-requests skill: `invalid_attestation` means the environment, bundle id or team id doesn't match the signed build.
 

@@ -19,7 +19,7 @@ Read [references/find-ai-code.md](references/find-ai-code.md) and run its search
 - **Where:** the screen or flow, and the file and function.
 - **What it does:** one reply, a streamed chat, tool calls, a typed (JSON) reply, images in, something else.
 - **Model and parameters:** the model id, temperature, max tokens, effort or thinking.
-- **The system prompt:** where it lives (in the app, on the server, fetched from a config) and roughly how long.
+- **The system prompt:** where it lives (in the app, on the server, read from a config) and roughly how long.
 - **Where the key is:** in the app (a plist, an xcconfig, code, a remote config), or only on a server.
 - **What the server adds around the call**, if it goes through one: checking who the person is, counting credits or a subscription, reading their data (RAG, a database), writing results somewhere, moderation, caching, logging.
 
@@ -46,7 +46,7 @@ Some things **stay where they are**, because Reallm doesn't do them or can't fro
 - **AI your server runs on its own:** scheduled jobs, push notification text, batch work, webhooks. Reallm's chat is called by the app on a device (App Attest), not by servers.
 - **The server's data:** retrieval over the developer's database, writes after a reply. These become `@Tool` functions in the app that call the developer's own API, or the step stays on the server.
 - **Android and web clients.** Reallm's SDK is for Apple platforms.
-- **Older app versions already installed** keep calling the old backend until people update.
+- **Older app versions** keep calling the old backend until people update.
 
 ## 3. Show the plan and ask (one message)
 
@@ -56,7 +56,7 @@ Put the inventory in front of the developer as a table (feature, what it becomes
 2. **The provider.** Recommend the one they use today, so model behaviour doesn't change.
 3. **System prompts as Prompts.** Recommend it for anything they'd want to tweak without a release.
 4. **Limits and credits**, if the server enforces any: how they map to allowances.
-5. **The old backend**: keep its AI routes running for app versions already installed; recommend a date to turn them off.
+5. **The old backend**: keep its AI routes running for the app versions people still have; recommend a date to turn them off.
 
 Don't start changing code until they've answered. Do start the parts that don't depend on the answers: setting up the Reallm project (step 4) and reading the code you'll change.
 

@@ -19,7 +19,7 @@ Use the ones that apply. Leave out any you can decide from the code.
 - **Model names.** "Call them through aliases (`alias-reading`) instead of model ids? Then switching models is a console change. I'd say yes."
 - **Limits.** Say what the server enforces today in the developer's own terms, then the Reallm version: "Your server gives free users 3 readings a day and Pro users unlimited. In Reallm that's an allowance of 3 messages a day per user, with no limit for the plan `pro`, which the app sets after its StoreKit check. OK?"
 - **Credits that don't fit** (bought packs that top up): "Reallm's allowances reset by period; they don't top up from a purchase. Keep the credit balance on your server and have the app check it before a reading, or switch to a monthly amount per plan?" No recommendation unless the code makes one obvious: it's a product decision.
-- **Installed versions.** "Versions already on people's phones still call your backend. Keep those routes running until most people have updated? I'd check again 60 days after the release."
+- **Older versions.** "Versions already on people's phones still call your backend. Keep those routes running until most people have updated? I'd check again 60 days after the release."
 - **Anything you'd change in behaviour.** A different model, a dropped feature, a new limit: ask, don't decide.
 
 ## What not to ask

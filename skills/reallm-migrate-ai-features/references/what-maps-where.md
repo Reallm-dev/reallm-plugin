@@ -32,4 +32,4 @@
 
 ## What stays
 
-Image generation, speech, transcription, embeddings, realtime voice, anything a server runs on its own (scheduled jobs, push text, batch work), Android and web clients, and the routes that installed app versions still call. Leave them, and name them in the plan so nobody's surprised.
+Image generation, speech, transcription, embeddings, realtime voice, anything a server runs on its own (scheduled jobs, push text, batch work), Android and web clients, and the routes that older app versions still call. Leave them, and name them in the plan so nobody's surprised.

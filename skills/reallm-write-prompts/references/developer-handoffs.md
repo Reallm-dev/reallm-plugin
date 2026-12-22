@@ -16,7 +16,7 @@ Reallm's MCP tools do almost everything in the console. A few steps stay with th
 
 **When:** `whoami` doesn't exist or says to sign in. Before anything that needs the tools; do the code reading meanwhile.
 
-**Say** (when the plugin is installed; for Gemini CLI or skills alone, use the setup skill's connect reference instead):
+**Say** (when the agent has the plugin; for Gemini CLI or skills alone, use the setup skill's connect reference instead):
 
 > Reallm isn't connected to me yet. Run `/mcp` (or your agent's equivalent), pick **reallm**, and sign in. Your browser opens Reallm's console: sign in, then press **Allow access**. Say continue when it shows connected. Meanwhile I'll look through the app.
 
@@ -54,7 +54,7 @@ If they don't have a key, the dialog has a **Get a key** link to the provider's 
 
 ## The team id
 
-**When:** `DEVELOPMENT_TEAM` isn't set in the Xcode project or its `.xcconfig` files, and `xcodebuild -showBuildSettings` can't resolve it.
+**When:** `DEVELOPMENT_TEAM` isn't set in the Xcode project or its `.xcconfig` files, and Xcode's resolved build settings don't show it.
 
 **Say:**
 
@@ -98,7 +98,7 @@ Don't recommend a plan bigger than the numbers call for. Pro and Scale keep goin
 
 **Say:**
 
-> Upload the build, install it from TestFlight on your iPhone (delete the Xcode build first), open <screen>, and send one message. Say continue when you've sent it.
+> Upload the build, get it from TestFlight on your iPhone (delete the Xcode build first), open <screen>, and send one message. Say continue when you've sent it.
 
 **Check:** `list_requests` with the app's `app_id`, `source: "device"`, `outcome: "ok"`, newer than the switch.
 
