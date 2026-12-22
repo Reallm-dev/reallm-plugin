@@ -46,11 +46,18 @@ In your app's folder, ask your agent:
 - "Why did my last Reallm request fail?"
 - "Get this app ready for TestFlight."
 
-The setup prompts on [reallm.dev](https://reallm.dev) and in the [console](https://console.reallm.dev) work too: paste one, and the agent picks up `reallm-setup`.
+## What it sends and what it changes
+
+- **The plugin is text only.** It runs no program of its own, and its steps are all in its skills. Reallm's MCP server gives the agent values, such as your app key and model names.
+- **It talks to one server, `api.reallm.dev`, signed in as you.** The agent sends what it sets up there: your app's name, bundle id and team id, the Prompts, aliases and limits you ask for, and the messages it tests them with. Tests run on your own model providers and cost what a request costs there.
+- **It never takes a provider key.** You paste that in the console. If one ends up in the chat, the agent doesn't use it.
+- **In your Xcode project**, after you say yes, it adds Reallm's open source Swift package (`Reallm-dev/reallm-swift`), your app key and the Reallm calls, and a developer token in your own Xcode scheme for the Simulator. Moving existing AI features over also replaces those calls and removes the old provider keys, by the plan you agreed to. It changes nothing outside the project.
+
+[Privacy policy](https://reallm.dev/privacy)
 
 ## Docs
 
-- [docs.reallm.dev](https://docs.reallm.dev), and every page as Markdown from [llms.txt](https://docs.reallm.dev/llms.txt)
+- [docs.reallm.dev](https://docs.reallm.dev)
 - [The plugin's page](https://docs.reallm.dev/agents/plugin/)
 
 ## Support

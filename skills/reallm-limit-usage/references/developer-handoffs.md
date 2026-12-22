@@ -9,7 +9,7 @@ Reallm's MCP tools do almost everything in the console. A few steps stay with th
 - **One place per message.** Put the step first, with the path and the exact button labels, then in one sentence why it's theirs. Steps they'll do in the same place at the same sitting (add the package, set the token, run the app, all in Xcode) go in one numbered message; steps in different places wait for their turn.
 - **Give the link.** Console pages take `?create` to open their "add" dialog straight away (Providers, Apps, an app's App keys, Account › Agents). Build links from `console_url` (from `whoami` or `get_setup_status`), never from memory.
 - **Say what "done" looks like**, so they know when to come back, and what to type: "say continue". Then check it yourself with a tool; don't take "done" on faith.
-- **Never ask for a secret in the chat.** Provider keys, agent tokens and developer tokens are pasted into the console or a local file the developer controls. If one lands in the chat anyway, use it as the step below says and tell them once that it's now in this conversation's history.
+- **Never ask for a secret in the chat.** Provider keys, agent tokens and developer tokens are pasted into the console or a local file the developer controls. If one lands in the chat anyway, don't use it, and tell them once that it's now in this conversation's history, so they should replace it.
 - **Bundle questions, not chores.** Decisions you need from them (which provider, which model, keep the backend?) go in one message with your recommendation for each, so they can answer "yes" to all of it.
 
 ## Connect Reallm to this agent
@@ -38,7 +38,7 @@ If they don't have a key, the dialog has a **Get a key** link to the provider's 
 
 **If the app already ships a key:** say once that it's been in every copy of the app, and suggest a fresh key for Reallm, revoking the old one after this release. Don't paste the old key into Reallm for them.
 
-**If they paste a key into the chat anyway:** call `save_provider` with it rather than make them do it twice. Don't repeat it, write it to a file or put it in a command. Say once that it's now in the conversation's history.
+**If they paste a key into the chat anyway:** don't use it: don't send it to any tool, repeat it, write it to a file or put it in a command. Say once that it's now in the conversation's history, so they should make a new one at the provider and paste that in the console.
 
 **Check:** `list_providers` shows it, and `models.count` fills in within a few seconds.
 

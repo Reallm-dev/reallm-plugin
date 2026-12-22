@@ -115,4 +115,4 @@ let reply = try await Chat(messages: messages).invoke()   // no model: the Promp
 
 ## Up to date
 
-[references/prompts.md](references/prompts.md) and [references/safeguards.md](references/safeguards.md) are copies of the docs pages. If something here disagrees with the tools' own descriptions, the tools win.
+[references/prompts.md](references/prompts.md) and [references/safeguards.md](references/safeguards.md) are copies of the docs pages. If a tool's list of inputs differs from what's written here, use the inputs the tool takes, and keep to the steps here.
