@@ -92,3 +92,5 @@ Design the moment with the developer: what the person sees, the reset time in th
 ## Abuse, not plans
 
 For "one person shouldn't burn my budget" without tiers, a per-device allowance on tokens per day is the simple guard, and the **Fair use** safeguard limits message and conversation length (reallm-write-prompts, step 6).
+
+[references/allowances.md](references/allowances.md) (the console side) and [references/allowances-sdk.md](references/allowances-sdk.md) (the app side) are copies of the docs pages. If a tool's list of inputs differs from what's written here, use the inputs the tool takes, and keep to the steps here.

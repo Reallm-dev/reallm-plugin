@@ -40,6 +40,7 @@ In the Swift SDK, most of these arrive as `ReallmError.rejected(status:code:mess
 | 400 | `safeguard_blocked` | A safeguard stopped the request |
 | 400 | `invalid_prompt_input` | The input fails the Prompt version's variables |
 | 400 | `no_tool_model` | The request has tools, and every model left can't call them |
+| 403 | `sign_in_required` | An allowance needs a signed-in person, and neither the request nor its device has a user. Has `allowance` |
 | 403 | `no_provider_configured` | No enabled provider, none of the pinned kind, or an alias with nothing left to run |
 | 403 | `model_not_allowed` | The project allows only listed models, and this one isn't listed |
 | 403 | `prompt_disabled` | The Prompt is off, or has no live version |
@@ -49,6 +50,7 @@ In the Swift SDK, most of these arrive as `ReallmError.rejected(status:code:mess
 | 404 | `unknown_prompt_version` | The requested version doesn't exist |
 | 409 | `prompt_not_runnable` | The version's alias was deleted, and it has no model |
 | 409 | `prompt_version_disabled` | The pinned version is off, and the live one can't take the input |
+| 429 | `allowance_used_up` | This person or device has used all of an [allowance](https://docs.reallm.dev/console/allowances/). Has `allowance` and `resets_at`, and a `Retry-After` header unless it's in total |
 | 429 | `too_many_simultaneous_requests` | The account has its plan's number of requests in progress. Has `limit` and `retry_after`, and a `Retry-After` header |
 | 429 | `monthly_requests_used_up` | The account used its plan's requests this month, on Free or Indie. Has `limit` and `resets_at` |
 

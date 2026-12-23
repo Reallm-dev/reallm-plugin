@@ -64,6 +64,9 @@ An alias can route: a decision model reads each request and picks one of the ali
 - A decision gets 2 seconds; any failure runs the alias's own targets. Routing never fails a chat.
 - `try_alias` shows which case answered. Run cases from each side of every criterion before turning it on.
 - An OpenRouter decision provider with a privacy floor (zero data retention, no data collection) isn't asked; pick another.
+- Tell the developer what the decision provider reads: the newest 12 turns of the conversation and a Prompt's input values, on their key and under that provider's privacy terms. If it isn't the provider that answers, that is one more company seeing their users' text.
+
+[references/intelligent-routing.md](references/intelligent-routing.md) is a copy of the docs page, with every rule a decision follows.
 
 ## 7. Apple's models, free
 

@@ -14,6 +14,8 @@ A provider is a platform Reallm calls directly with your provider key. Seven kin
 | Fireworks AI | `fireworks` | |
 | Custom | `custom` | Any server with OpenAI's Chat Completions API, by its address |
 
+[Intelligent Routing](#decision-providers) has one more kind, TypeSafe, which answers decisions only.
+
 A provider's address must be https and public. Your provider key is encrypted on the server and shown only as its last 4 characters. Replacing it takes effect on the next request.
 
 ## Order and fallback
@@ -48,3 +50,7 @@ OpenRouter's provider routing passes through with OpenRouter's own names: `order
 ## Thinking and reasoning
 
 `effort` is one scale for every provider, from `none` to `max`. Each provider gets it in its own field. Claude's thinking is kept through tool calls and into later turns: the reply carries Anthropic's signed blocks, and the app sends them back unchanged. Anthropic's prompt caching is a project setting, on by default.
+
+## Decision providers
+
+A decision provider's key can run decision models, the models [Intelligent Routing](intelligent-routing.md) asks which case a request falls under. OpenRouter and OpenAI providers are decision providers too, so the key you chat through can do both. TypeSafe (`typesafe`) answers decisions only, never chat: it's listed apart under Decision providers, with no place in the provider order, and an alias can't answer with its models.

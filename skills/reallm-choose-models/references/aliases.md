@@ -15,6 +15,8 @@ Behind `alias-smart`, set in the console:
 
 Change an alias and the next request follows. No app update.
 
+An alias can also pick its models by what's being asked, with [Intelligent Routing](intelligent-routing.md): you describe kinds of request in your own words, give each its models, and a decision model picks.
+
 ## How an alias runs
 
 - The alias's targets run in the alias's own order, not the provider order.
@@ -31,4 +33,4 @@ An unknown or switched-off alias is `404 unknown_alias`. An alias with nothing l
 
 ## Try it
 
-The alias editor has Try it beside it: send a message and see which model answered, with its reasoning, tokens, cost and time.
+The alias editor has Try it beside it: send a message and see which model answered, with its reasoning, tokens, cost and time. On an alias that routes, it lights the path the message took, with every case's percentage.
